@@ -1,7 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
-    id 'kotlin-kapt'
+    id 'org.jetbrains.kotlin.kapt'
 }
 
 android {
@@ -16,13 +16,17 @@ android {
         versionName "1.0"
     }
 
-    buildFeatures { compose true }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.13"
+    buildFeatures {
+        compose true
     }
 
-    kotlinOptions { jvmTarget = "1.8" }
+    composeOptions {
+        kotlinCompilerExtensionVersion "1.5.3"
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
 }
 
 dependencies {
@@ -35,14 +39,14 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1"
     implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.6.1"
 
-    implementation "androidx.room:room-runtime:2.5.2"
-    implementation "androidx.room:room-ktx:2.5.2"
-    kapt "androidx.room:room-compiler:2.5.2"
-
     implementation "androidx.compose.material:material-icons-extended:1.4.3"
 
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
+
     implementation "com.google.android.material:material:1.9.0"
 
+    implementation "androidx.room:room-runtime:2.6.1"
+    implementation "androidx.room:room-ktx:2.6.1"
+    kapt "androidx.room:room-compiler:2.6.1"
 }

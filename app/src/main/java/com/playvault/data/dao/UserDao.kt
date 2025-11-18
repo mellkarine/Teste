@@ -1,20 +1,27 @@
 package com.playvault.data.dao
 
-import androidx.room.*
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
 import com.playvault.data.entity.User
-import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface UserDao {
-    @Query("SELECT * FROM users")
-    fun getAll(): Flow<List<User>>
 
     @Query("SELECT * FROM users WHERE email = :email LIMIT 1")
-    suspend fun findByEmail(email: String): User?
+    fun findByEmail(email: String): User?
+
+    @Query("SELECT * FROM users ORDER BY id DESC")
+    fun getAllUsers(): List<User>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(user: User): Long
+    fun insertUser(user: User)
 
     @Delete
-    suspend fun delete(user: User)
+    fun deleteUser(user: User)
+
+    @Query("DELETE FROM users")
+    fun deleteAll()
 }
